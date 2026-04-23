@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ATM Machine</title>
+
+  <!-- CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #141e30, #243b55);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .atm {
+      background: #111;
+      padding: 25px;
+      width: 320px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px black;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    .menu button {
+      background: #007bff;
+    }
+
+    .menu button:hover {
+      background: #0056b3;
+    }
+
+    #output {
+      margin-top: 15px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="atm">
+  <h2>🏧 ATM Machine</h2>
+
+  
+  <div id="pinBox">
+    <input type="password" id="pin" placeholder="🔐 Enter PIN">
+    <button onclick="checkPin()">Login</button>
+  </div>
+
+
+  <div id="menu" style="display:none;">
+    <p>📋 Select Option</p>
+    <button onclick="checkBalance()">💰 Check Balance</button>
+    <button onclick="deposit()">➕ Deposit</button>
+    <button onclick="withdraw()">➖ Withdraw</button>
+    <button onclick="exitATM()">🚪 Exit</button>
+  </div>
+
+  <div id="output"></div>
+</div>
+
+
+<script>
+  let balance = 1000;
+  const correctPin = "1234";
+
+  function checkPin() {
+    let pin = document.getElementById("pin").value;
+
+    if (pin !== correctPin) {
+      document.getElementById("output").innerText = "❌ Invalid PIN!";
+      return;
+    }
+
+    document.getElementById("pinBox").style.display = "none";
+    document.getElementById("menu").style.display = "block";
+    document.getElementById("output").innerText = "✅ Login Successful!";
+  }
+
+  function checkBalance() {
+    document.getElementById("output").innerText =
+      `💰 Current Balance: ₹${balance}`;
+  }
+
+  function deposit() {
+    let amt = Number(prompt("Enter deposit amount ₹"));
+
+    if (amt > 0) {
+      balance += amt;
+      document.getElementById("output").innerText =
+        `✅ Deposited ₹${amt} | New Balance ₹${balance}`;
+    } else {
+      document.getElementById("output").innerText =
+        "❌ Invalid amount!";
+    }
+  }
+
+  function withdraw() {
+    let amt = Number(prompt("Enter withdraw amount ₹"));
+
+    if (amt > 0 && amt <= balance) {
+      balance -= amt;
+      document.getElementById("output").innerText =
+        `✅ Withdrawn ₹${amt} | Balance ₹${balance}`;
+    } else {
+      document.getElementById("output").innerText =
+        "❌ Insufficient balance or invalid amount!";
+    }
+  }
+
+  function exitATM() {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("output").innerText =
+      "👋 Thank you for using ATM!";
+  }
+</script>
+
+</body>
+</html>
